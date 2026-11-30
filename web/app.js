@@ -1,7 +1,7 @@
 const el = id => document.getElementById(id);
 const fmt = (year,day) => new Date(Date.UTC(year,0,day)).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
 async function start(){
-  const response=await fetch('observations.json');
+  const response=await fetch('/api/observations');
   if(!response.ok) throw Error(response.status);
   const data=await response.json();
   const stations=[...new Map(data.map(r=>[r.id,r])).values()].sort((a,b)=>a.name.localeCompare(b.name));
